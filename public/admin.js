@@ -9,7 +9,7 @@ async function start() {
   const { data } = await db.auth.getSession();
   $('login').hidden = !!data.session;
   $('dash').hidden = !data.session;
-  if (data.session) load();
+  if (data.session) { load(); loadSlides(); }
 }
 
 async function load() {
@@ -30,7 +30,7 @@ async function load() {
 
 function edit(i) {
   form.reset(); editing = i; $('title').textContent = 'Edit item';
-  for (const k of ['name', 'category', 'description', 'price', 'stock', 'discount']) form.elements[k].value = i[k];
+  for (const k of ['name', 'category', 'description', 'price', 'stock', 'discount', 'colours', 'sizes']) form.elements[k].value = i[k];
   $('title').scrollIntoView();
 }
 
@@ -65,7 +65,8 @@ form.onsubmit = async e => {
   const f = form.elements, button = e.submitter; button.disabled = true; say('Saving...');
   try {
     const row = { name: f.name.value.trim(), category: f.category.value.trim(), description: f.description.value.trim(),
-      price: +f.price.value, stock: +f.stock.value, discount: +f.discount.value };
+      price: +f.price.value, stock: +f.stock.value, discount: +f.discount.value,
+      colours: f.colours.value.trim(), sizes: f.sizes.value.trim() };
     if (f.photo.files[0]) row.image_url = await upload(f.photo.files[0]);
     const { data, error } = editing
       ? await db.from('items').update(row).eq('id', editing.id).select()
@@ -77,5 +78,34 @@ form.onsubmit = async e => {
   button.disabled = false;
 };
 form.onreset = () => { editing = null; $('title').textContent = 'Add an item'; };
+async function loadSlides() {
+  const { data, error } = await db.from('slides').select('*').order('created_at');
+  if (error) return say('Could not load slides: ' + error.message);
+  $('count').textContent = `Front page slides (${data.length} of 5)`;
+  $('slides').replaceChildren(...data.map(s => {
+    const row = document.createElement('div'); row.className = 'row';
+    const img = document.createElement('img'); img.src = s.image_url; img.alt = s.label || 'Slide'; img.width = 44; img.height = 55; img.style.objectFit = 'cover';
+    const name = document.createElement('span'); name.textContent = s.label || 'No label';
+    const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Remove';
+    b.onclick = async () => {
+      const { error } = await db.from('slides').delete().eq('id', s.id);
+      say(error ? error.message : 'Slide removed.'); loadSlides();
+    };
+    row.append(img, name, b); return row;
+  }));
+}
+
+$('slideform').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target.elements, button = e.submitter; button.disabled = true; say('Saving...');
+  try {
+    const image_url = await upload(f.photo.files[0]);
+    const { error } = await db.from('slides').insert({ image_url, label: f.label.value });
+    if (error) throw error;
+    e.target.reset(); say('Slide added.'); loadSlides();
+  } catch (err) { say('Not saved: ' + err.message); }
+  button.disabled = false;
+};
+
 $('out').onclick = async () => { await db.auth.signOut(); start(); };
 start();
