@@ -4,10 +4,11 @@ let cart = load();
 const R = n => 'R' + n.toLocaleString('en-US').replace(/,/g, ' ');
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
-const cartLink = el('a', { href: '/cart' });
+const cartLink = el('a', { href: '/cart', className: 'fab' });
 const button = el('button', { className: 'menu', textContent: '☰', ariaLabel: 'Menu', ariaExpanded: 'false' });
 const nav = el('nav', { id: 'nav' });
-document.querySelector('header .w').append(el('span', {}, cartLink, button));
+document.querySelector('header .w').append(button);
+if (!document.getElementById('cart')) document.body.append(cartLink); // floating cart, not needed on the cart page
 document.body.append(nav);
 
 function save() {

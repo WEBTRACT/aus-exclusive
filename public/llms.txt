@@ -1,0 +1,18 @@
+# AUS Exclusive
+
+> AUS Exclusive is a general store in South Africa that sells tables and other home goods. Customers browse online and order on WhatsApp.
+
+## Contact
+- WhatsApp: +27 65 941 1582
+- Instagram: https://www.instagram.com/aus.exclusivee
+
+## How ordering works
+- Add items to the cart, then send the order on WhatsApp.
+- The store confirms price, payment and delivery or collection before a sale is agreed.
+- Prices are in South African rand. Current stock and prices are on the shop page.
+
+## Pages
+- [Shop](https://aus-exclusive.pages.dev/): current items, prices and discounts
+- [Contact](https://aus-exclusive.pages.dev/contact): how to reach the store
+- [Terms and conditions](https://aus-exclusive.pages.dev/terms)
+- [Privacy policy](https://aus-exclusive.pages.dev/privacy)
