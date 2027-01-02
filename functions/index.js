@@ -46,7 +46,7 @@ export async function onRequestGet({ env, request }) {
   } catch (e) {}
   const cats = ['All', ...new Set(items.map(i => i.category))];
   const best = items.find(i => i.image_url);
-  const body = `<main><section class="w hero"><div><h1>Come in,<br><i>look around.</i></h1>
+  const body = `<main><section class="w hero"><div><h1>Pieces worth<br><i>keeping.</i></h1>
 <p>Have a look through what we have. If you like something, send us a message and ask.</p>
 <p><a class="btn" href="${wa('Hi AUS Exclusive')}">Message us on WhatsApp</a></p>
 <a class="link" href="#collection">See the collection</a></div>
